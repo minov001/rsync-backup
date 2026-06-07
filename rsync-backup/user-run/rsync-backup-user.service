@@ -1,0 +1,39 @@
+[Unit]
+#Описание
+Description=Резервное копирование через rsync
+
+#Запуск после
+After=network.target
+
+#Для запуска сервиса необходим:
+#Requires=rsync-backup-user.timer
+
+#Для запуска сервиса желателен:
+Wants=rsync-backup-user.timer
+
+[Service]
+#Инициализация допоолнительной переменной окружения
+Environment="SCRIPT_RUN_FROM_SYSTEMD=yes"
+
+#Тип запуска:
+#Type=simple #systemd запускает службу незамедлительно, при этом процесс не должен разветвляться. Если после данной службы должны запускаться другие, то этот тип использовать не стоит (исключение — служба использует сокетную активацию). 13
+
+#Type=forking #systemd считает службу запущенной после того, как процесс разветвляется с завершением родительского процесса. Используется для запуска классических демонов за исключением тех случаев, когда в таком поведении процесса нет необходимости. 1
+
+#Type=oneshot #Удобен для сценариев, которые выполняют одно задание и завершаются. Если задать параметр RemainAfterExit=yes, то systemd будет считать процесс активным даже после его завершения.
+
+#Type=notify# Идентичен параметру Type=simple, но с уточнением, что демон пошлёт systemd сигнал готовности.
+Type=oneshot
+
+#Запускаемая команда
+ExecStart=/opt/rsync-backup/user-run/rsync-backup.sh
+
+#Куда перенаправлять стандартный вывод (по умолчанию выводится в журнал): inherit, null, tty, journal, kmsg, journal+console, kmsg+console, file:path, append:path, truncate:path, socket or fd:name
+StandardOutput=null
+
+#Куда перенаправлять вывод ошибок
+StandardError=journal
+
+[Install]
+#Уровень запуска
+WantedBy=default.target

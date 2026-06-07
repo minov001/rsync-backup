@@ -1,0 +1,7 @@
+[Desktop Entry]
+Exec=/bin/bash -c "systemctl --user import-environment; systemctl --user is-enabled rsync-backup-user.timer || systemctl --user enable rsync-backup-user.timer; systemctl --user is-active rsync-backup-user.timer || systemctl --user start rsync-backup-user.timer; sleep $(tr -dc '3-8' </dev/urandom | head -c 1)$(tr -dc '0-9' </dev/urandom | head -c 1)m; systemctl --user is-active rsync-backup-user.service || systemctl --user start rsync-backup-user.service"
+Icon=system-run
+Name=rsync-backup
+Path=
+Terminal=False
+Type=Application
